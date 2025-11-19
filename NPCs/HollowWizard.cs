@@ -1,25 +1,21 @@
 ﻿using System.Collections.Generic;
-using Terraria;
 using Terraria.ID;
+using Terraria;
 using Terraria.ModLoader;
-using NPCiville.Items;
-
-
-
 
 namespace NPCiville.NPCs
 {
-    [AutoloadHead]
-    public class Jungle_Wizard : ModNPC
-    {
 
+    [AutoloadHead]
+    internal class HollowWizard : ModNPC
+    {
 
         public const string ShopName = "Shop";
 
 
         public override void SetStaticDefaults()
         {
-            
+
 
         }
 
@@ -67,9 +63,9 @@ namespace NPCiville.NPCs
         {
             return new List<string>()
             {
-              "Johan",
-              "Adrian"
-              
+              "Bartholomew",
+              "William",
+              "Augustus III"
 
             };
         }
@@ -100,7 +96,7 @@ namespace NPCiville.NPCs
 
 
             //npcShop.Add(new Item(ModContent.ItemType<>()) { shopCustomPrice = Item.buyPrice(gold: 5) });
-            
+
 
             //1 = 1 copper coin, 100 = 1 silver coin, 10000 = 1 gold coin, and 1000000 = 1 platinum coin.     
 
@@ -111,17 +107,17 @@ namespace NPCiville.NPCs
 
         public override string GetChat()
         {
-            NPC.FindFirstNPC(ModContent.NPCType<Jungle_Wizard>());
+            NPC.FindFirstNPC(ModContent.NPCType<HollowWizard>());
             switch (Main.rand.Next(3))
             {
                 case 1:
-                    return "¿ Cómo está?";
+                    return "I do say, you look rather...colourfull?";
                 case 2:
-                    return "Buenas tardes?";
+                    return "How may I assist you on this...rather grim day?";
                 case 3:
-                    return "Buenos días.";
+                    return "Good day to you...who ever you may be...";
                 default:
-                    return "Por favor...";
+                    return "Oh dear. Who killed your fashion advisor? Oh shes still alive is she? Well than...I'll be right back...";
             }
 
         }
@@ -157,7 +153,5 @@ namespace NPCiville.NPCs
             Item.NewItem(NPC.GetSource_Death(), NPC.getRect(), ItemID.GoldCoin, 1, false, 0, false, false);
         }
 
-
     }
-
 }
